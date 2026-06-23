@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Core Gateway College, Inc.</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+<style>
+  :root {
+    --green-900: #1a3a2a;
+    --green-800: #1f4d35;
+    --green-700: #2d6a4f;
+    --green-600: #355e3b;
+    --green-500: #3a7d52;
+    --green-400: #4f9e6e;
+    --green-100: #d6ede0;
+    --green-50: #eef7f2;
+    --gold: #c9a84c;
+    --gold-light: #e8c96e;
+
+    --bg-primary: #ffffff;
+    --bg-secondary: #f5f7f5;
+    --bg-tertiary: #eef7f2;
+    --text-primary: #111b14;
+    --text-secondary: #3d4f43;
+    --text-muted: #6b7d71;
+    --border: #d0ddd4;
+    --nav-bg: #1a3a2a;
+    --nav-text: #ffffff;
+    --footer-bg: #111b14;
+    --footer-text: #c8dbd0;
+    --card-bg: #ffffff;
+    --card-border: #d6ede0;
+    --hero-overlay: rgba(17,27,20,0.62);
+    --tag-bg: #d6ede0;
+    --tag-text: #1f4d35;
+    --section-divider: #d0ddd4;
+    --input-bg: #f5f7f5;
+  }
+  [data-theme="dark"] {
+    --bg-primary: #111b14;
+    --bg-secondary: #182418;
+    --bg-tertiary: #1a3a2a;
+    --text-primary: #e8f3ec;
+    --text-secondary: #a8c8b4;
+    --text-muted: #6b9a7c;
+    --border: #2d4a35;
+    --nav-bg: #0d1f13;
+    --nav-text: #e8f3ec;
+    --footer-bg: #0a130c;
+    --footer-text: #a8c8b4;
+    --card-bg: #182418;
+    --card-border: #2d4a35;
+    --hero-overlay: rgba(5,12,7,0.72);
+    --tag-bg: #1f4d35;
+    --tag-text: #9fdcbc;
+    --section-divider: #2d4a35;
+    --input-bg: #182418;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.7;
+    font-size: 16px;
+    transition: background 0.3s, color 0.3s;
+  }
+
+  a { text-decoration: none; color: inherit; }
+  img { display: block; max-width: 100%; }
+  ul { list-style: none; }
+
+  /* ── TOP BAR ── */
+  .top-bar {
+    background: var(--green-900);
+    color: var(--footer-text);
+    font-size: 13px;
+    padding: 6px 0;
+  }
+  .top-bar-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .top-bar a {
+    color: var(--footer-text);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: color 0.2s;
+  }
+  .top-bar a:hover { color: var(--gold-light); }
+  .top-bar .material-icons { font-size: 15px; }
+  .top-bar-links { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--nav-bg);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+  }
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+    gap: 1rem;
+  }
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+  .nav-logo {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--green-100);
+    border: 2px solid var(--gold);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .nav-logo img { width: 100%; height: 100%; object-fit: cover; }
+  .nav-logo-placeholder {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--green-700);
+    border: 2px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+    font-family: 'Playfair Display', serif;
+  }
+  .nav-brand-text { display: flex; flex-direction: column; }
+  .nav-brand-name {
+    font-family: 'Playfair Display', serif;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.3px;
+  }
+  .nav-brand-sub {
+    font-size: 10px;
+    color: var(--gold-light);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+  .nav-item { position: relative; }
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 14px;
+    height: 68px;
+    color: rgba(255,255,255,0.88);
+    font-size: 13.5px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    transition: color 0.2s, background 0.2s;
+    white-space: nowrap;
+  }
+  .nav-link .material-icons { font-size: 16px; opacity: 0.7; }
+  .nav-link:hover, .nav-item:hover > .nav-link {
+    color: #fff;
+    background: rgba(255,255,255,0.08);
+  }
+
+  .dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: var(--green-800);
+    min-width: 220px;
+    border-top: 2px solid var(--gold);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    z-index: 200;
+    border-radius: 0 0 4px 4px;
+  }
+  .nav-item:hover .dropdown { display: block; }
+  .dropdown-item {
+    display: block;
+    padding: 10px 18px;
+    color: rgba(255,255,255,0.8);
+    font-size: 13px;
+    font-weight: 400;
+    transition: background 0.15s, color 0.15s;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .dropdown-item:last-child { border-bottom: none; }
+  .dropdown-item:hover { background: rgba(255,255,255,0.12); color: #fff; }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+  }
+
+  .theme-toggle {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #fff;
+    border-radius: 20px;
+    padding: 5px 12px 5px 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+  .theme-toggle:hover { background: rgba(255,255,255,0.18); }
+  .theme-toggle .material-icons { font-size: 18px; }
+
+  .nav-cta {
+    background: var(--gold);
+    color: #111b14;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 4px;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+  .nav-cta:hover { background: var(--gold-light); }
+
+  .hamburger {
+    display: none;
+    background: none;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    padding: 6px;
+  }
+  .hamburger .material-icons { font-size: 28px; }
+
+  /* ── MOBILE NAV ── */
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: var(--green-900);
+    z-index: 2000;
+    flex-direction: column;
+    padding: 0;
+    overflow-y: auto;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .mobile-close {
+    background: none;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    padding: 4px;
+  }
+  .mobile-close .material-icons { font-size: 28px; }
+  .mobile-nav-items { padding: 1rem 0; }
+  .mobile-nav-link {
+    display: block;
+    padding: 14px 1.5rem;
+    color: rgba(255,255,255,0.88);
+    font-size: 15px;
+    font-weight: 500;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    transition: background 0.15s;
+  }
+  .mobile-nav-link:hover { background: rgba(255,255,255,0.08); }
+  .mobile-section-label {
+    padding: 8px 1.5rem;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--gold-light);
+    margin-top: 6px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    height: 88vh;
+    min-height: 540px;
+    max-height: 820px;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+  }
+  .hero-slides { position: absolute; inset: 0; }
+  .hero-slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+  }
+  .hero-slide.active { opacity: 1; }
+  .hero-slide:nth-child(1) { background-image: url('image1.jpg'); }
+  .hero-slide:nth-child(2) { background-image: url('image2.jpg'); }
+  .hero-slide:nth-child(3) { background-image: url('image3.jpg'); }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(17,27,20,0.85) 0%, rgba(17,27,20,0.3) 60%, rgba(17,27,20,0.15) 100%);
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem 4rem;
+    width: 100%;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(201,168,76,0.18);
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 2px;
+    margin-bottom: 1rem;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.15;
+    max-width: 700px;
+    margin-bottom: 1rem;
+  }
+  .hero-sub {
+    color: rgba(255,255,255,0.75);
+    font-size: 1.05rem;
+    max-width: 520px;
+    margin-bottom: 2rem;
+    font-weight: 300;
+  }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold);
+    color: #111b14;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px 26px;
+    border-radius: 4px;
+    transition: background 0.2s, transform 0.15s;
+    letter-spacing: 0.3px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 12px 26px;
+    border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.4);
+    transition: background 0.2s, border-color 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-outline:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.7); }
+  .hero-dots {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 3;
+  }
+  .hero-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.4);
+    cursor: pointer;
+    transition: background 0.2s;
+    border: none;
+    padding: 0;
+  }
+  .hero-dot.active { background: var(--gold); width: 24px; border-radius: 4px; }
+
+  /* ── QUICK LINKS ── */
+  .quick-links {
+    background: var(--green-700);
+    padding: 0;
+  }
+  .quick-links-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .quick-link-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 1.4rem 1.5rem;
+    color: rgba(255,255,255,0.88);
+    border-right: 1px solid rgba(255,255,255,0.12);
+    transition: background 0.2s;
+    cursor: pointer;
+  }
+  .quick-link-item:last-child { border-right: none; }
+  .quick-link-item:hover { background: rgba(255,255,255,0.1); color: #fff; }
+  .quick-link-icon {
+    width: 44px;
+    height: 44px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .quick-link-icon .material-icons { font-size: 22px; color: var(--gold-light); }
+  .quick-link-label { font-size: 13px; font-weight: 600; letter-spacing: 0.2px; }
+  .quick-link-sub { font-size: 11px; color: rgba(255,255,255,0.55); }
+
+  /* ── SECTIONS ── */
+  .section {
+    padding: 5rem 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .section-full {
+    padding: 5rem 0;
+    background: var(--bg-secondary);
+  }
+  .section-full .section { padding-top: 0; padding-bottom: 0; }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--green-500);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  [data-theme="dark"] .section-label { color: var(--green-400); }
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 2px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.25;
+    margin-bottom: 1rem;
+  }
+  .section-desc {
+    color: var(--text-secondary);
+    max-width: 560px;
+    font-size: 15.5px;
+    line-height: 1.75;
+  }
+
+  /* ── MISSION/VISION ── */
+  .mv-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+  .mv-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 6px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .mv-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--gold);
+  }
+  .mv-card-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--bg-tertiary);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.2rem;
+  }
+  .mv-card-icon .material-icons { font-size: 26px; color: var(--green-700); }
+  [data-theme="dark"] .mv-card-icon .material-icons { color: var(--green-400); }
+  .mv-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.75rem;
+  }
+  .mv-card p { color: var(--text-secondary); font-size: 14.5px; line-height: 1.75; }
+
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .value-pill {
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    padding: 10px 16px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .value-pill .material-icons { font-size: 17px; }
+
+  /* ── ABOUT SPLIT ── */
+  .about-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .about-image {
+    position: relative;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .about-image img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+  }
+  .about-image-placeholder {
+    width: 100%;
+    height: 420px;
+    background: linear-gradient(135deg, var(--green-800) 0%, var(--green-600) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.4);
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .about-image-badge {
+    position: absolute;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    background: var(--gold);
+    color: #111b14;
+    padding: 10px 18px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 13px;
+    text-align: center;
+    line-height: 1.3;
+  }
+  .about-image-badge strong { display: block; font-size: 22px; }
+
+  /* ── PROGRAMS ── */
+  .programs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+  .program-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+  }
+  .program-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.12); }
+  [data-theme="dark"] .program-card:hover { box-shadow: 0 12px 32px rgba(0,0,0,0.35); }
+  .program-card-header {
+    background: var(--green-800);
+    padding: 1.75rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .program-card-header::after {
+    content: '';
+    position: absolute;
+    bottom: -20px; right: -20px;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .program-icon { color: var(--gold-light); margin-bottom: 0.75rem; }
+  .program-icon .material-icons { font-size: 34px; }
+  .program-card-header h3 {
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    font-family: 'Playfair Display', serif;
+  }
+  .program-card-header p { color: rgba(255,255,255,0.6); font-size: 12px; }
+  .program-card-body { padding: 1.25rem 1.5rem; }
+  .program-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 0;
+    font-size: 13px;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border);
+  }
+  .program-item:last-child { border-bottom: none; }
+  .program-item .material-icons { font-size: 15px; color: var(--green-500); }
+  [data-theme="dark"] .program-item .material-icons { color: var(--green-400); }
+
+  /* ── NEWS ── */
+  .news-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    margin-top: 2.5rem;
+  }
+  .news-featured {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .news-featured-img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    background: var(--bg-tertiary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .news-featured-img-placeholder {
+    width: 100%;
+    height: 240px;
+    background: linear-gradient(135deg, var(--green-800), var(--green-600));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .news-featured-img-placeholder .material-icons { font-size: 48px; color: rgba(255,255,255,0.3); }
+  .news-featured-body { padding: 1.5rem; }
+  .news-tag {
+    display: inline-block;
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 2px;
+    margin-bottom: 0.75rem;
+  }
+  .news-featured-body h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+    line-height: 1.35;
+  }
+  .news-date { font-size: 12px; color: var(--text-muted); }
+  .news-list { display: flex; flex-direction: column; gap: 1rem; }
+  .news-item {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 6px;
+    padding: 1rem 1.25rem;
+    display: flex;
+    gap: 12px;
+    transition: border-color 0.2s;
+    cursor: pointer;
+  }
+  .news-item:hover { border-color: var(--green-500); }
+  .news-item-icon {
+    width: 42px;
+    height: 42px;
+    background: var(--bg-tertiary);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .news-item-icon .material-icons { font-size: 20px; color: var(--green-600); }
+  [data-theme="dark"] .news-item-icon .material-icons { color: var(--green-400); }
+  .news-item h4 { font-size: 13.5px; font-weight: 600; color: var(--text-primary); line-height: 1.4; margin-bottom: 3px; }
+  .news-item .news-date { font-size: 11px; }
+
+  /* ── STATS ── */
+  .stats-section {
+    background: var(--green-900);
+    padding: 4rem 1.5rem;
+  }
+  .stats-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    text-align: center;
+  }
+  .stat-item { color: #fff; }
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+  .stat-label { font-size: 13px; color: rgba(255,255,255,0.6); letter-spacing: 0.5px; }
+
+  /* ── GALLERY ── */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+  .gallery-item {
+    border-radius: 6px;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    position: relative;
+    cursor: pointer;
+  }
+  .gallery-item:first-child {
+    grid-row: span 2;
+    aspect-ratio: auto;
+  }
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+  }
+  .gallery-item:hover img { transform: scale(1.05); }
+  .gallery-item-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--green-800), var(--green-600));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .gallery-item-placeholder .material-icons { font-size: 36px; color: rgba(255,255,255,0.25); }
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(26,58,42,0);
+    transition: background 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .gallery-item:hover .gallery-overlay { background: rgba(26,58,42,0.45); }
+  .gallery-overlay .material-icons { font-size: 32px; color: rgba(255,255,255,0); transition: color 0.3s; }
+  .gallery-item:hover .gallery-overlay .material-icons { color: rgba(255,255,255,0.9); }
+
+  /* ── CONTACT ── */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    margin-top: 3rem;
+    align-items: start;
+  }
+  .contact-info-cards { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 6px;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .contact-card:hover { border-color: var(--green-500); transform: translateX(4px); }
+  .contact-card-icon {
+    width: 46px;
+    height: 46px;
+    background: var(--green-800);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .contact-card-icon .material-icons { font-size: 22px; color: var(--gold-light); }
+  .contact-card-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); font-weight: 600; margin-bottom: 3px; }
+  .contact-card-value { font-size: 15px; font-weight: 500; color: var(--text-primary); }
+  .contact-card-value a { color: var(--text-primary); transition: color 0.2s; }
+  .contact-card-value a:hover { color: var(--green-500); }
+  [data-theme="dark"] .contact-card-value a:hover { color: var(--green-400); }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group label { font-size: 12px; font-weight: 600; color: var(--text-secondary); letter-spacing: 0.3px; }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 10px 14px;
+    font-size: 14px;
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus { border-color: var(--green-500); }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-submit {
+    background: var(--green-700);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 12px 28px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: background 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    align-self: flex-start;
+  }
+  .form-submit:hover { background: var(--green-600); }
+
+  /* ── MAP PLACEHOLDER ── */
+  .map-placeholder {
+    width: 100%;
+    height: 260px;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--text-muted);
+    margin-top: 1rem;
+  }
+  .map-placeholder .material-icons { font-size: 40px; color: var(--green-500); }
+  [data-theme="dark"] .map-placeholder .material-icons { color: var(--green-400); }
+  .map-placeholder p { font-size: 13px; }
+  .map-placeholder small { font-size: 11px; color: var(--text-muted); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--footer-bg);
+    color: var(--footer-text);
+    padding: 4rem 1.5rem 1.5rem;
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.2fr;
+    gap: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .footer-brand { display: flex; flex-direction: column; gap: 1rem; }
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 0.25rem;
+  }
+  .footer-logo-badge {
+    width: 46px;
+    height: 46px;
+    background: var(--green-700);
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .footer-brand-name { font-size: 15px; font-weight: 700; color: #fff; font-family: 'Playfair Display', serif; line-height: 1.2; }
+  .footer-brand-sub { font-size: 10px; color: var(--gold-light); letter-spacing: 1.5px; text-transform: uppercase; }
+  .footer-desc { font-size: 13.5px; line-height: 1.7; color: rgba(255,255,255,0.55); }
+  .footer-socials { display: flex; gap: 10px; margin-top: 0.5rem; }
+  .footer-social {
+    width: 36px;
+    height: 36px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.7);
+    transition: background 0.2s, color 0.2s;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .footer-social:hover { background: var(--gold); color: #111b14; border-color: var(--gold); }
+  .footer-social .material-icons { font-size: 18px; }
+
+  .footer-col h4 { font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold-light); margin-bottom: 1.2rem; }
+  .footer-links { display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer-links a { font-size: 13.5px; color: rgba(255,255,255,0.55); transition: color 0.2s; display: flex; align-items: center; gap: 6px; }
+  .footer-links a .material-icons { font-size: 14px; }
+  .footer-links a:hover { color: rgba(255,255,255,0.9); }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1.5rem;
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.35);
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .footer-bottom a { color: rgba(255,255,255,0.5); transition: color 0.2s; }
+  .footer-bottom a:hover { color: rgba(255,255,255,0.85); }
+
+  /* ── BACK TO TOP ── */
+  .back-to-top {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    background: var(--green-700);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s, background 0.2s;
+    z-index: 500;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
+  .back-to-top.visible { opacity: 1; pointer-events: all; }
+  .back-to-top:hover { background: var(--green-600); }
+  .back-to-top .material-icons { font-size: 22px; }
+
+  /* ── DIVIDER ── */
+  .divider { border: none; border-top: 1px solid var(--section-divider); margin: 0; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .quick-links-inner { grid-template-columns: repeat(2, 1fr); }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .news-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 768px) {
+    .nav-menu, .nav-cta { display: none; }
+    .hamburger { display: flex; align-items: center; }
+    .about-split { grid-template-columns: 1fr; }
+    .mv-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .stats-inner { grid-template-columns: repeat(2, 1fr); }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-item:first-child { grid-row: span 1; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .quick-links-inner { grid-template-columns: 1fr 1fr; }
+    .quick-link-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.12); }
+  }
+  @media (max-width: 480px) {
+    .stats-inner { grid-template-columns: 1fr 1fr; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .gallery-item:first-child { grid-row: span 1; }
+    .quick-links-inner { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="top-bar-inner">
+    <div>Formerly the Colleges of the Republic &mdash; Established 1948</div>
+    <div class="top-bar-links">
+      <a href="tel:044-4864173"><span class="material-icons">call</span>044 486-4173</a>
+      <a href="mailto:coregateway@cgci.edu.ph"><span class="material-icons">mail</span>coregateway@cgci.edu.ph</a>
+      <a href="https://www.facebook.com/cgcinc1948" target="_blank"><span class="material-icons">facebook</span>cgcinc1948</a>
+    </div>
+  </div>
+</div>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-brand">
+      <div class="nav-logo-placeholder">CGCI</div>
+      <div class="nav-brand-text">
+        <span class="nav-brand-name">Core Gateway College, Inc.</span>
+        <span class="nav-brand-sub">San Jose City, Nueva Ecija</span>
+      </div>
+    </a>
+
+    <ul class="nav-menu">
+      <li class="nav-item">
+        <a href="#about" class="nav-link">About <span class="material-icons">expand_more</span></a>
+        <div class="dropdown">
+          <a href="#about" class="dropdown-item">About Us</a>
+          <a href="#" class="dropdown-item">History</a>
+          <a href="#" class="dropdown-item">Organizational Chart</a>
+          <a href="#" class="dropdown-item">Council of Heads</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <a href="#programs" class="nav-link">Academics <span class="material-icons">expand_more</span></a>
+        <div class="dropdown">
+          <a href="#programs" class="dropdown-item">Basic Education</a>
+          <a href="#programs" class="dropdown-item">Colleges</a>
+          <a href="#programs" class="dropdown-item">Graduate Studies</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <a href="#" class="nav-link">Admissions <span class="material-icons">expand_more</span></a>
+        <div class="dropdown">
+          <a href="#" class="dropdown-item">Office of Admissions</a>
+          <a href="#" class="dropdown-item">Online Application</a>
+          <a href="#" class="dropdown-item">Enrollment</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <a href="#" class="nav-link">Research</a>
+      </li>
+      <li class="nav-item">
+        <a href="#news" class="nav-link">News</a>
+      </li>
+      <li class="nav-item">
+        <a href="#contact" class="nav-link">Contact</a>
+      </li>
+    </ul>
+
+    <div class="nav-right">
+      <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">
+        <span class="material-icons" id="themeIcon">dark_mode</span>
+        <span id="themeLabel">Dark</span>
+      </button>
+      <a href="#" class="nav-cta">Enroll Now</a>
+      <button class="hamburger" onclick="openMobileMenu()">
+        <span class="material-icons">menu</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu-header">
+    <div class="nav-brand">
+      <div class="nav-logo-placeholder">CGCI</div>
+      <div class="nav-brand-text">
+        <span class="nav-brand-name">Core Gateway College, Inc.</span>
+      </div>
+    </div>
+    <button class="mobile-close" onclick="closeMobileMenu()">
+      <span class="material-icons">close</span>
+    </button>
+  </div>
+  <div class="mobile-nav-items">
+    <div class="mobile-section-label">Navigation</div>
+    <a href="#about" class="mobile-nav-link" onclick="closeMobileMenu()">About Us</a>
+    <a href="#programs" class="mobile-nav-link" onclick="closeMobileMenu()">Academics</a>
+    <a href="#" class="mobile-nav-link">Admissions</a>
+    <a href="#" class="mobile-nav-link">Research</a>
+    <a href="#news" class="mobile-nav-link" onclick="closeMobileMenu()">News &amp; Events</a>
+    <a href="#contact" class="mobile-nav-link" onclick="closeMobileMenu()">Contact</a>
+    <div class="mobile-section-label">Quick Access</div>
+    <a href="#" class="mobile-nav-link">Online Application</a>
+    <a href="#" class="mobile-nav-link">Scholarship</a>
+    <a href="#" class="mobile-nav-link">Online Library</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-slides">
+    <div class="hero-slide active"></div>
+    <div class="hero-slide"></div>
+    <div class="hero-slide"></div>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span class="material-icons" style="font-size:14px">school</span>
+      Established 1948 &mdash; Nueva Ecija
+    </div>
+    <h1 class="hero-title">Shaping Leaders. Building Futures.</h1>
+    <p class="hero-sub">Core Gateway College, Inc. is committed to holistic education rooted in academic excellence, integrity, and service to the community.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn-primary">
+        <span class="material-icons" style="font-size:18px">how_to_reg</span>
+        Enroll Now
+      </a>
+      <a href="#about" class="btn-outline">
+        <span class="material-icons" style="font-size:18px">info</span>
+        Learn More
+      </a>
+    </div>
+  </div>
+  <div class="hero-dots">
+    <button class="hero-dot active" onclick="goToSlide(0)"></button>
+    <button class="hero-dot" onclick="goToSlide(1)"></button>
+    <button class="hero-dot" onclick="goToSlide(2)"></button>
+  </div>
+</section>
+
+<!-- QUICK LINKS -->
+<div class="quick-links">
+  <div class="quick-links-inner">
+    <a href="#" class="quick-link-item">
+      <div class="quick-link-icon"><span class="material-icons">how_to_reg</span></div>
+      <div>
+        <div class="quick-link-label">Enroll Online</div>
+        <div class="quick-link-sub">S.Y. 2026&ndash;2027</div>
+      </div>
+    </a>
+    <a href="#" class="quick-link-item">
+      <div class="quick-link-icon"><span class="material-icons">volunteer_activism</span></div>
+      <div>
+        <div class="quick-link-label">Scholarships</div>
+        <div class="quick-link-sub">Apply for assistance</div>
+      </div>
+    </a>
+    <a href="#" class="quick-link-item">
+      <div class="quick-link-icon"><span class="material-icons">menu_book</span></div>
+      <div>
+        <div class="quick-link-label">Online Library</div>
+        <div class="quick-link-sub">Research &amp; resources</div>
+      </div>
+    </a>
+    <a href="#" class="quick-link-item">
+      <div class="quick-link-icon"><span class="material-icons">article</span></div>
+      <div>
+        <div class="quick-link-label">CGCI IJAMET</div>
+        <div class="quick-link-sub">Academic journal</div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section">
+    <div class="about-split">
+      <div class="about-image">
+        <div class="about-image-placeholder">
+          <span class="material-icons" style="font-size:64px;color:rgba(255,255,255,0.2)">account_balance</span>
+        </div>
+        <div class="about-image-badge">
+          <strong>75+</strong>
+          Years of Excellence
+        </div>
+      </div>
+      <div>
+        <div class="section-label">About CGCI</div>
+        <h2 class="section-title">A Legacy of Learning Since 1948</h2>
+        <p class="section-desc" style="margin-bottom:1.5rem">Core Gateway College, Inc., formerly the Colleges of the Republic, has been a cornerstone of quality education in San Jose City, Nueva Ecija for more than seven decades. We cultivate graduates who are competent, values-driven, and ready to lead.</p>
+        <p class="section-desc">Our institution offers a broad range of academic programs at the basic education, collegiate, and graduate levels, all designed to meet the evolving demands of society and the global workforce.</p>
+        <div style="display:flex;gap:12px;margin-top:2rem;flex-wrap:wrap">
+          <a href="#" class="btn-primary" style="background:var(--green-700);color:#fff">
+            <span class="material-icons" style="font-size:17px">history_edu</span>
+            Our History
+          </a>
+          <a href="#" class="btn-outline" style="border-color:var(--border);color:var(--text-primary)">
+            <span class="material-icons" style="font-size:17px">groups</span>
+            Meet the Team
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- MISSION / VISION / VALUES -->
+<div class="section-full">
+  <div class="section">
+    <div style="text-align:center;max-width:640px;margin:0 auto 1rem">
+      <div class="section-label" style="justify-content:center">Mission &amp; Vision</div>
+      <h2 class="section-title">Our Guiding Principles</h2>
+    </div>
+    <div class="mv-grid">
+      <div class="mv-card">
+        <div class="mv-card-icon"><span class="material-icons">visibility</span></div>
+        <h3>Vision</h3>
+        <p>Core Gateway College, Inc. envisions itself as a premier institution of higher learning committed to producing competent, morally upright, and globally competitive graduates who contribute meaningfully to the development of society.</p>
+      </div>
+      <div class="mv-card">
+        <div class="mv-card-icon"><span class="material-icons">flag</span></div>
+        <h3>Mission</h3>
+        <p>CGCI is committed to providing quality and relevant education that develops the intellectual, moral, social, and professional competencies of its students to prepare them for service and leadership in a dynamic global community.</p>
+      </div>
+    </div>
+    <div style="margin-top:2.5rem">
+      <div class="section-label">Core Values</div>
+      <div class="values-grid">
+        <div class="value-pill"><span class="material-icons">star</span>Excellence</div>
+        <div class="value-pill"><span class="material-icons">balance</span>Integrity</div>
+        <div class="value-pill"><span class="material-icons">diversity_3</span>Service</div>
+        <div class="value-pill"><span class="material-icons">psychology</span>Innovation</div>
+        <div class="value-pill"><span class="material-icons">handshake</span>Community</div>
+        <div class="value-pill"><span class="material-icons">public</span>Global Mindset</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-section">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-number">75+</div>
+      <div class="stat-label">Years of Service</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">10,000+</div>
+      <div class="stat-label">Alumni Worldwide</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">40+</div>
+      <div class="stat-label">Academic Programs</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">500+</div>
+      <div class="stat-label">Faculty &amp; Staff</div>
+    </div>
+  </div>
+</div>
+
+<!-- PROGRAMS -->
+<section id="programs">
+  <div class="section">
+    <div class="section-label">Academic Programs</div>
+    <h2 class="section-title">Colleges &amp; Schools</h2>
+    <p class="section-desc">We offer a wide array of programs across multiple disciplines, supported by experienced faculty and modern facilities.</p>
+    <div class="programs-grid">
+      <div class="program-card">
+        <div class="program-card-header">
+          <div class="program-icon"><span class="material-icons">child_care</span></div>
+          <h3>Basic Education</h3>
+          <p>Junior &amp; Senior High School</p>
+        </div>
+        <div class="program-card-body">
+          <div class="program-item"><span class="material-icons">chevron_right</span>Junior High School</div>
+          <div class="program-item"><span class="material-icons">chevron_right</span>Senior High School &mdash; Academic Track</div>
+          <div class="program-item"><span class="material-icons">chevron_right</span>Senior High School &mdash; TVL Track</div>
+        </div>
+      </div>
+      <div class="program-card">
+        <div class="program-card-header">
+          <div class="program-icon"><span class="material-icons">biotech</span></div>
+          <h3>College of Education &amp; Sciences</h3>
+          <p>Undergraduate Programs</p>
+        </div>
+        <div class="program-card-body">
+          <div class="program-item"><span class="material-icons">chevron_right</span>Bachelor of Secondary Education</div>
+          <div class="program-item"><span class="material-icons">chevron_right</span>Bachelor of Elementary Education</div>
+          <div class="program-item"><span class="material-icons">chevron_right</span>BS Biology</div>
+        </div>
+      </div>
+      <div class="program-card">
+        <div class="program-card-header">
+          <div class="program-icon"><span class="material-icons">business_center</span></div>
+          <h3>College of Business &amp; Accountancy</h3>
+          <p>Undergraduate Programs</p>
+        </div>
+        <div class="program-card-body">
+          <div class="program-item"><span class="material-icons">chevron_right</span>BS Accountancy</div>
+          <div class="program-item"><span class="material-icons">chevron_right</span>BS Business Administration</div>
+          <div class="program-item"><span class="material-icons">chevron_right</span>BS Hospitality Management</div>
+        </div>
+      </div>
+      <div class="program-card">
+        <div class="program-card-header">
+          <div class="program-icon"><span class="material-icons">local_hospital</span></div>
+          <h3>College of Health Sciences</h3>
+          <p>Undergraduate Programs</p>
+        </div>
+        <div class="program-card-body">
+          <div class="program-item"><span class="material-icons">chevron_right</span>BS Nursing</div>
+          <div class="program-item"><span class="material-icons">chevron_right</span>BS Pharmacy</div>
+          <div class="program-item"><span class="material-icons">chevron_right</span>BS Medical Technology</div>
+        </div>
+      </div>
+      <div class="program-card">
+        <div class="program-card-header">
+          <div class="program-icon"><span class="material-icons">computer</span></div>
+          <h3>College of Engineering &amp; Technology</h3>
+          <p>Undergraduate Programs</p>
+        </div>
+        <div class="program-card-body">
+          <div class="program-item"><span class="material-icons">chevron_right</span>BS Information Technology</div>
+          <div class="program-item"><span class="material-icons">chevron_right</span>BS Computer Science</div>
+          <div class="program-item"><span class="material-icons">chevron_right</span>BS Electronics Engineering</div>
+        </div>
+      </div>
+      <div class="program-card">
+        <div class="program-card-header">
+          <div class="program-icon"><span class="material-icons">school</span></div>
+          <h3>School of Graduate Studies</h3>
+          <p>Postgraduate Programs</p>
+        </div>
+        <div class="program-card-body">
+          <div class="program-item"><span class="material-icons">chevron_right</span>Master of Arts in Education</div>
+          <div class="program-item"><span class="material-icons">chevron_right</span>Master in Business Administration</div>
+          <div class="program-item"><span class="material-icons">chevron_right</span>Doctor of Education</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- GALLERY -->
+<div class="section-full">
+  <div class="section">
+    <div class="section-label">Campus Life</div>
+    <h2 class="section-title">Life at CGCI</h2>
+    <p class="section-desc">From academics and research to sports and cultural events, CGCI offers a vibrant and enriching campus experience.</p>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <div class="gallery-item-placeholder"><span class="material-icons">account_balance</span></div>
+        <div class="gallery-overlay"><span class="material-icons">zoom_in</span></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-item-placeholder"><span class="material-icons">sports_basketball</span></div>
+        <div class="gallery-overlay"><span class="material-icons">zoom_in</span></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-item-placeholder"><span class="material-icons">celebration</span></div>
+        <div class="gallery-overlay"><span class="material-icons">zoom_in</span></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-item-placeholder"><span class="material-icons">science</span></div>
+        <div class="gallery-overlay"><span class="material-icons">zoom_in</span></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-item-placeholder"><span class="material-icons">groups</span></div>
+        <div class="gallery-overlay"><span class="material-icons">zoom_in</span></div>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--text-muted);margin-top:1rem;text-align:center">Gallery image (image1.jpg&ndash;image10.jpg) load automatically when placed in the same folder as this file.</p>
+  </div>
+</div>
+
+<!-- NEWS -->
+<section id="news">
+  <div class="section">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:2.5rem">
+      <div>
+        <div class="section-label">Latest Updates</div>
+        <h2 class="section-title" style="margin-bottom:0">News &amp; Events</h2>
+      </div>
+      <a href="#" style="display:inline-flex;align-items:center;gap:5px;font-size:13.5px;font-weight:600;color:var(--green-700)">
+        View all <span class="material-icons" style="font-size:17px">arrow_forward</span>
+      </a>
+    </div>
+    <div class="news-grid">
+      <div class="news-featured">
+        <div class="news-featured-img-placeholder"><span class="material-icons">newspaper</span></div>
+        <div class="news-featured-body">
+          <span class="news-tag">Academics</span>
+          <h3>FAQs: Addressing Enrollment Concerns for Upcoming First Semester of S.Y. 2026&ndash;2027</h3>
+          <p style="font-size:14px;color:var(--text-secondary);margin:0.5rem 0 0.75rem;line-height:1.65">The Office of Admissions has released official guidelines to address common inquiries regarding enrollment procedures, requirements, and schedules for the upcoming academic year.</p>
+          <div class="news-date">May 28, 2026</div>
+        </div>
+      </div>
+      <div class="news-list">
+        <div class="news-item">
+          <div class="news-item-icon"><span class="material-icons">sports_badminton</span></div>
+          <div>
+            <h4>CGCI's Chan Clinches Bronze at CLARAA Girls Badminton Singles</h4>
+            <div class="news-date">March 27, 2026</div>
+          </div>
+        </div>
+        <div class="news-item">
+          <div class="news-item-icon"><span class="material-icons">emoji_events</span></div>
+          <div>
+            <h4>CGCI Eagles Secure Second Place and 46 Medals at SJCDAM 2025</h4>
+            <div class="news-date">December 13, 2025</div>
+          </div>
+        </div>
+        <div class="news-item">
+          <div class="news-item-icon"><span class="material-icons">sports_basketball</span></div>
+          <div>
+            <h4>CGCI Eagles Dominate Opener Against BBHS Barons at Division Athletic Meet</h4>
+            <div class="news-date">November 26, 2025</div>
+          </div>
+        </div>
+        <div class="news-item">
+          <div class="news-item-icon"><span class="material-icons">manage_accounts</span></div>
+          <div>
+            <h4>Appointment of Officer-in-Charge (OIC) President Announced</h4>
+            <div class="news-date">June 4, 2026</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="section-full" id="contact">
+  <div class="section">
+    <div class="section-label">Get in Touch</div>
+    <h2 class="section-title">Contact Us</h2>
+    <p class="section-desc">We welcome inquiries from prospective students, parents, and partners. Reach out and our team will be happy to assist you.</p>
+    <div class="contact-grid">
+      <div>
+        <div class="contact-info-cards">
+          <div class="contact-card">
+            <div class="contact-card-icon"><span class="material-icons">call</span></div>
+            <div>
+              <div class="contact-card-label">Telephone</div>
+              <div class="contact-card-value"><a href="tel:0444864173">044 486-4173</a></div>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div class="contact-card-icon"><span class="material-icons">mail</span></div>
+            <div>
+              <div class="contact-card-label">Email Address</div>
+              <div class="contact-card-value"><a href="mailto:coregateway@cgci.edu.ph">coregateway@cgci.edu.ph</a></div>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div class="contact-card-icon"><span class="material-icons">place</span></div>
+            <div>
+              <div class="contact-card-label">Address</div>
+              <div class="contact-card-value" style="font-size:14px">Maharlika Highway cor. Cardenas St., Rafael Rueda, San Jose City, Nueva Ecija</div>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div class="contact-card-icon"><span class="material-icons">facebook</span></div>
+            <div>
+              <div class="contact-card-label">Facebook Page</div>
+              <div class="contact-card-value"><a href="https://www.facebook.com/cgcinc1948" target="_blank">facebook.com/cgcinc1948</a></div>
+            </div>
+          </div>
+        </div>
+        <div class="map-placeholder">
+          <span class="material-icons">map</span>
+          <p>San Jose City, Nueva Ecija</p>
+          <small>Maharlika Highway cor. Cardenas St.</small>
+        </div>
+      </div>
+      <div>
+        <div style="background:var(--card-bg);border:1px solid var(--card-border);border-radius:6px;padding:2rem">
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;margin-bottom:0.25rem;color:var(--text-primary)">Send a Message</h3>
+          <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:1.5rem">We aim to respond within 1&ndash;2 business days.</p>
+          <div class="contact-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label>First Name</label>
+                <input type="text" placeholder="Juan" />
+              </div>
+              <div class="form-group">
+                <label>Last Name</label>
+                <input type="text" placeholder="Dela Cruz" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" placeholder="you@example.com" />
+            </div>
+            <div class="form-group">
+              <label>Subject</label>
+              <select>
+                <option value="">Select a topic</option>
+                <option>Enrollment Inquiry</option>
+                <option>Scholarship Inquiry</option>
+                <option>Academic Programs</option>
+                <option>Alumni Affairs</option>
+                <option>Other Concerns</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Message</label>
+              <textarea placeholder="Write your message here..."></textarea>
+            </div>
+            <button class="form-submit">
+              <span class="material-icons" style="font-size:18px">send</span>
+              Send Message
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="footer-logo-badge">CGCI</div>
+          <div>
+            <div class="footer-brand-name">Core Gateway College, Inc.</div>
+            <div class="footer-brand-sub">Formerly the Colleges of the Republic</div>
+          </div>
+        </div>
+        <p class="footer-desc">Committed to academic excellence, integrity, and the holistic development of every student since 1948. Proudly serving San Jose City, Nueva Ecija and beyond.</p>
+        <div class="footer-socials">
+          <a href="https://www.facebook.com/cgcinc1948" target="_blank" class="footer-social">
+            <span class="material-icons">facebook</span>
+          </a>
+          <a href="mailto:coregateway@cgci.edu.ph" class="footer-social">
+            <span class="material-icons">mail</span>
+          </a>
+          <a href="tel:0444864173" class="footer-social">
+            <span class="material-icons">call</span>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Academics</h4>
+        <div class="footer-links">
+          <a href="#"><span class="material-icons">chevron_right</span>Basic Education</a>
+          <a href="#"><span class="material-icons">chevron_right</span>College Programs</a>
+          <a href="#"><span class="material-icons">chevron_right</span>Graduate Studies</a>
+          <a href="#"><span class="material-icons">chevron_right</span>Online Library</a>
+          <a href="#"><span class="material-icons">chevron_right</span>CGCI IJAMET</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <div class="footer-links">
+          <a href="#"><span class="material-icons">chevron_right</span>Admissions</a>
+          <a href="#"><span class="material-icons">chevron_right</span>Enrollment</a>
+          <a href="#"><span class="material-icons">chevron_right</span>Scholarship</a>
+          <a href="#"><span class="material-icons">chevron_right</span>Student Affairs</a>
+          <a href="#"><span class="material-icons">chevron_right</span>Alumni Association</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-links">
+          <a href="tel:0444864173"><span class="material-icons">call</span>044 486-4173</a>
+          <a href="mailto:coregateway@cgci.edu.ph"><span class="material-icons">mail</span>coregateway@cgci.edu.ph</a>
+          <a href="#"><span class="material-icons">place</span>Maharlika Hwy, San Jose City, NE</a>
+          <a href="https://www.facebook.com/cgcinc1948" target="_blank"><span class="material-icons">facebook</span>cgcinc1948</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Core Gateway College, Inc. All rights reserved.</span>
+      <div style="display:flex;gap:1.25rem">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <span class="material-icons">keyboard_arrow_up</span>
+</button>
+
+<script>
+  // ── THEME TOGGLE ──
+  function toggleTheme() {
+    const html = document.documentElement;
+    const icon = document.getElementById('themeIcon');
+    const label = document.getElementById('themeLabel');
+    if (html.getAttribute('data-theme') === 'light') {
+      html.setAttribute('data-theme', 'dark');
+      icon.textContent = 'light_mode';
+      label.textContent = 'Light';
+    } else {
+      html.setAttribute('data-theme', 'light');
+      icon.textContent = 'dark_mode';
+      label.textContent = 'Dark';
+    }
+  }
+
+  // ── MOBILE MENU ──
+  function openMobileMenu() { document.getElementById('mobileMenu').classList.add('open'); document.body.style.overflow='hidden'; }
+  function closeMobileMenu() { document.getElementById('mobileMenu').classList.remove('open'); document.body.style.overflow=''; }
+
+  // ── HERO SLIDER ──
+  let currentSlide = 0;
+  const slides = document.querySelectorAll('.hero-slide');
+  const dots = document.querySelectorAll('.hero-dot');
+  function goToSlide(n) {
+    slides[currentSlide].classList.remove('active');
+    dots[currentSlide].classList.remove('active');
+    currentSlide = n;
+    slides[currentSlide].classList.add('active');
+    dots[currentSlide].classList.add('active');
+  }
+  setInterval(() => goToSlide((currentSlide + 1) % slides.length), 5000);
+
+  // ── BACK TO TOP ──
+  const btt = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    btt.classList.toggle('visible', window.scrollY > 400);
+  });
+</script>
+</body>
+</html>

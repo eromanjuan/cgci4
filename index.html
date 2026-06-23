@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Core Gateway College, Inc.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="ico/png" href="images/logo.png">
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <div>Formerly the Colleges of the Republic &mdash; Established 1948</div>
+      <div class="top-bar-links">
+        <a href="tel:044-4864173"><span class="material-icons">call</span>044 486-4173</a>
+        <a href="mailto:coregateway@cgci.edu.ph"><span class="material-icons">mail</span>coregateway@cgci.edu.ph</a>
+        <a href="https://www.facebook.com/cgcinc1948" target="_blank"><span class="material-icons">facebook</span>cgcinc1948</a>
+      </div>
+    </div>
+  </div>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="nav-brand">
+        <div class="nav-logo">
+          <img src="images/logo.png" alt="CGCI Logo" />
+        </div>
+        <div class="nav-brand-text">
+          <span class="nav-brand-name">Core Gateway College, Inc.</span>
+          <span class="nav-brand-sub">San Jose City, Nueva Ecija</span>
+        </div>
+      </a>
+
+      <ul class="nav-menu">
+        <li class="nav-item">
+          <a href="#about" class="nav-link">About <span class="material-icons">expand_more</span></a>
+          <div class="dropdown">
+            <a href="#about" class="dropdown-item">About Us</a>
+            <a href="#" class="dropdown-item">History</a>
+            <a href="#" class="dropdown-item">Organizational Chart</a>
+            <a href="#" class="dropdown-item">Council of Heads</a>
+          </div>
+        </li>
+        <li class="nav-item">
+          <a href="#programs" class="nav-link">Academics <span class="material-icons">expand_more</span></a>
+          <div class="dropdown">
+            <a href="#programs" class="dropdown-item">Basic Education</a>
+            <a href="#programs" class="dropdown-item">Colleges</a>
+            <a href="#programs" class="dropdown-item">Graduate Studies</a>
+          </div>
+        </li>
+        <li class="nav-item">
+          <a href="#" class="nav-link">Admissions <span class="material-icons">expand_more</span></a>
+          <div class="dropdown">
+            <a href="#" class="dropdown-item">Office of Admissions</a>
+            <a href="#" class="dropdown-item">Online Application</a>
+            <a href="#" class="dropdown-item">Enrollment</a>
+          </div>
+        </li>
+        <li class="nav-item"><a href="#" class="nav-link">Research</a></li>
+        <li class="nav-item"><a href="#news" class="nav-link">News</a></li>
+        <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">
+          <span class="material-icons" id="themeIcon">dark_mode</span>
+          <span id="themeLabel">Dark</span>
+        </button>
+        <a href="#" class="nav-cta">Enroll Now</a>
+        <button class="hamburger" onclick="openMobileMenu()">
+          <span class="material-icons">menu</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-header">
+      <div class="nav-brand">
+        <div class="nav-logo">
+          <img src="images/logo.png" alt="CGCI Logo" />
+        </div>
+        <div class="nav-brand-text">
+          <span class="nav-brand-name">Core Gateway College, Inc.</span>
+        </div>
+      </div>
+      <button class="mobile-close" onclick="closeMobileMenu()">
+        <span class="material-icons">close</span>
+      </button>
+    </div>
+    <div class="mobile-nav-items">
+      <div class="mobile-section-label">Navigation</div>
+      <a href="#about" class="mobile-nav-link" onclick="closeMobileMenu()">About Us</a>
+      <a href="#programs" class="mobile-nav-link" onclick="closeMobileMenu()">Academics</a>
+      <a href="#" class="mobile-nav-link">Admissions</a>
+      <a href="#" class="mobile-nav-link">Research</a>
+      <a href="#news" class="mobile-nav-link" onclick="closeMobileMenu()">News &amp; Events</a>
+      <a href="#contact" class="mobile-nav-link" onclick="closeMobileMenu()">Contact</a>
+      <div class="mobile-section-label">Quick Access</div>
+      <a href="#" class="mobile-nav-link">Online Application</a>
+      <a href="#" class="mobile-nav-link">Scholarship</a>
+      <a href="#" class="mobile-nav-link">Online Library</a>
+    </div>
+  </div>
+
+  <section class="hero" id="home">
+    <div class="hero-slides">
+      <div class="hero-slide active"></div>
+      <div class="hero-slide"></div>
+      <div class="hero-slide"></div>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="material-icons" style="font-size:14px">school</span>
+        Established 1948 &mdash; Nueva Ecija
+      </div>
+      <h1 class="hero-title">Shaping Leaders. Building Futures.</h1>
+      <p class="hero-sub">Core Gateway College, Inc. is committed to holistic education rooted in academic excellence, integrity, and service to the community.</p>
+      <div class="hero-actions">
+        <a href="#" class="btn-primary">
+          <span class="material-icons" style="font-size:18px">how_to_reg</span>
+          Enroll Now
+        </a>
+        <a href="#about" class="btn-outline">
+          <span class="material-icons" style="font-size:18px">info</span>
+          Learn More
+        </a>
+      </div>
+    </div>
+    <div class="hero-dots">
+      <button class="hero-dot active" onclick="goToSlide(0)"></button>
+      <button class="hero-dot" onclick="goToSlide(1)"></button>
+      <button class="hero-dot" onclick="goToSlide(2)"></button>
+    </div>
+  </section>
+
+  <div class="quick-links">
+    <div class="quick-links-inner">
+      <a href="#" class="quick-link-item">
+        <div class="quick-link-icon"><span class="material-icons">how_to_reg</span></div>
+        <div>
+          <div class="quick-link-label">Enroll Online</div>
+          <div class="quick-link-sub">S.Y. 2026&ndash;2027</div>
+        </div>
+      </a>
+      <a href="#" class="quick-link-item">
+        <div class="quick-link-icon"><span class="material-icons">volunteer_activism</span></div>
+        <div>
+          <div class="quick-link-label">Scholarships</div>
+          <div class="quick-link-sub">Apply for assistance</div>
+        </div>
+      </a>
+      <a href="#" class="quick-link-item">
+        <div class="quick-link-icon"><span class="material-icons">menu_book</span></div>
+        <div>
+          <div class="quick-link-label">Online Library</div>
+          <div class="quick-link-sub">Research &amp; resources</div>
+        </div>
+      </a>
+      <a href="#" class="quick-link-item">
+        <div class="quick-link-icon"><span class="material-icons">article</span></div>
+        <div>
+          <div class="quick-link-label">CGCI IJAMET</div>
+          <div class="quick-link-sub">Academic journal</div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="section">
+      <div class="about-split">
+        <div class="about-image">
+          <img src="images/image4.jpg" alt="About CGCI Campus" />
+          <div class="about-image-badge">
+            <strong>75+</strong>
+            Years of Excellence
+          </div>
+        </div>
+        <div>
+          <div class="section-label">About CGCI</div>
+          <h2 class="section-title">A Legacy of Learning Since 1948</h2>
+          <p class="section-desc" style="margin-bottom:1.5rem">Core Gateway College, Inc., formerly the Colleges of the Republic, has been a cornerstone of quality education in San Jose City, Nueva Ecija for more than seven decades.</p>
+          <p class="section-desc">Our institution offers a broad range of academic programs at the basic education, collegiate, and graduate levels, all designed to meet the evolving demands of society and the global workforce.</p>
+          <div style="display:flex;gap:12px;margin-top:2rem;flex-wrap:wrap">
+            <a href="#" class="btn-primary" style="background:var(--green-700);color:#fff">
+              <span class="material-icons" style="font-size:17px">history_edu</span>
+              Our History
+            </a>
+            <a href="#" class="btn-outline" style="border-color:var(--border);color:var(--text-primary)">
+              <span class="material-icons" style="font-size:17px">groups</span>
+              Meet the Team
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <div class="section-full">
+    <div class="section">
+      <div style="text-align:center;max-width:640px;margin:0 auto 1rem">
+        <div class="section-label" style="justify-content:center">Mission &amp; Vision</div>
+        <h2 class="section-title">Our Guiding Principles</h2>
+      </div>
+      <div class="mv-grid">
+        <div class="mv-card">
+          <div class="mv-card-icon"><span class="material-icons">visibility</span></div>
+          <h3>Vision</h3>
+          <p>Core Gateway College, Inc. envisions itself as a premier institution of higher learning committed to producing competent, morally upright, and globally competitive graduates who contribute meaningfully to the development of society.</p>
+        </div>
+        <div class="mv-card">
+          <div class="mv-card-icon"><span class="material-icons">flag</span></div>
+          <h3>Mission</h3>
+          <p>CGCI is committed to providing quality and relevant education that develops the intellectual, moral, social, and professional competencies of its students to prepare them for service and leadership in a dynamic global community.</p>
+        </div>
+      </div>
+      <div style="margin-top:2.5rem">
+        <div class="section-label">Core Values</div>
+        <div class="values-grid">
+          <div class="value-pill"><span class="material-icons">star</span>Excellence</div>
+          <div class="value-pill"><span class="material-icons">balance</span>Integrity</div>
+          <div class="value-pill"><span class="material-icons">diversity_3</span>Service</div>
+          <div class="value-pill"><span class="material-icons">psychology</span>Innovation</div>
+          <div class="value-pill"><span class="material-icons">handshake</span>Community</div>
+          <div class="value-pill"><span class="material-icons">public</span>Global Mindset</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-section">
+    <div class="stats-inner">
+      <div class="stat-item">
+        <div class="stat-number">75+</div>
+        <div class="stat-label">Years of Service</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">10,000+</div>
+        <div class="stat-label">Alumni Worldwide</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">40+</div>
+        <div class="stat-label">Academic Programs</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">500+</div>
+        <div class="stat-label">Faculty &amp; Staff</div>
+      </div>
+    </div>
+  </div>
+
+  <section id="programs">
+    <div class="section">
+      <div class="section-label">Academic Programs</div>
+      <h2 class="section-title">Colleges &amp; Schools</h2>
+      <p class="section-desc">We offer a wide array of programs across multiple disciplines, supported by experienced faculty and modern facilities.</p>
+      <div class="programs-grid">
+        <div class="program-card">
+          <div class="program-card-header">
+            <div class="program-icon"><span class="material-icons">child_care</span></div>
+            <h3>Basic Education</h3>
+            <p>Junior &amp; Senior High School</p>
+          </div>
+          <div class="program-card-body">
+            <div class="program-item"><span class="material-icons">chevron_right</span>Junior High School</div>
+            <div class="program-item"><span class="material-icons">chevron_right</span>Senior High School &mdash; Academic Track</div>
+            <div class="program-item"><span class="material-icons">chevron_right</span>Senior High School &mdash; TVL Track</div>
+          </div>
+        </div>
+        <div class="program-card">
+          <div class="program-card-header">
+            <div class="program-icon"><span class="material-icons">biotech</span></div>
+            <h3>College of Education &amp; Sciences</h3>
+            <p>Undergraduate Programs</p>
+          </div>
+          <div class="program-card-body">
+            <div class="program-item"><span class="material-icons">chevron_right</span>Bachelor of Secondary Education</div>
+            <div class="program-item"><span class="material-icons">chevron_right</span>Bachelor of Elementary Education</div>
+            <div class="program-item"><span class="material-icons">chevron_right</span>BS Biology</div>
+          </div>
+        </div>
+        <div class="program-card">
+          <div class="program-card-header">
+            <div class="program-icon"><span class="material-icons">business_center</span></div>
+            <h3>College of Business &amp; Accountancy</h3>
+            <p>Undergraduate Programs</p>
+          </div>
+          <div class="program-card-body">
+            <div class="program-item"><span class="material-icons">chevron_right</span>BS Accountancy</div>
+            <div class="program-item"><span class="material-icons">chevron_right</span>BS Business Administration</div>
+            <div class="program-item"><span class="material-icons">chevron_right</span>BS Hospitality Management</div>
+          </div>
+        </div>
+        <div class="program-card">
+          <div class="program-card-header">
+            <div class="program-icon"><span class="material-icons">local_hospital</span></div>
+            <h3>College of Health Sciences</h3>
+            <p>Undergraduate Programs</p>
+          </div>
+          <div class="program-card-body">
+            <div class="program-item"><span class="material-icons">chevron_right</span>BS Nursing</div>
+            <div class="program-item"><span class="material-icons">chevron_right</span>BS Pharmacy</div>
+            <div class="program-item"><span class="material-icons">chevron_right</span>BS Medical Technology</div>
+          </div>
+        </div>
+        <div class="program-card">
+          <div class="program-card-header">
+            <div class="program-icon"><span class="material-icons">computer</span></div>
+            <h3>College of Engineering &amp; Technology</h3>
+            <p>Undergraduate Programs</p>
+          </div>
+          <div class="program-card-body">
+            <div class="program-item"><span class="material-icons">chevron_right</span>BS Information Technology</div>
+            <div class="program-item"><span class="material-icons">chevron_right</span>BS Computer Science</div>
+            <div class="program-item"><span class="material-icons">chevron_right</span>BS Electronics Engineering</div>
+          </div>
+        </div>
+        <div class="program-card">
+          <div class="program-card-header">
+            <div class="program-icon"><span class="material-icons">school</span></div>
+            <h3>School of Graduate Studies</h3>
+            <p>Postgraduate Programs</p>
+          </div>
+          <div class="program-card-body">
+            <div class="program-item"><span class="material-icons">chevron_right</span>Master of Arts in Education</div>
+            <div class="program-item"><span class="material-icons">chevron_right</span>Master in Business Administration</div>
+            <div class="program-item"><span class="material-icons">chevron_right</span>Doctor of Education</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <div class="section-full">
+    <div class="section">
+      <div class="section-label">Campus Life</div>
+      <h2 class="section-title">Life at CGCI</h2>
+      <p class="section-desc">From academics and research to sports and cultural events, CGCI offers a vibrant and enriching campus experience.</p>
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="images/image5.jpg" alt="Campus Life Event 1" />
+          <div class="gallery-overlay"><span class="material-icons">zoom_in</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/image6.jpg" alt="Campus Life Event 2" />
+          <div class="gallery-overlay"><span class="material-icons">zoom_in</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/image7.jpg" alt="Campus Life Event 3" />
+          <div class="gallery-overlay"><span class="material-icons">zoom_in</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/image8.jpg" alt="Campus Life Event 4" />
+          <div class="gallery-overlay"><span class="material-icons">zoom_in</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/image9.jpg" alt="Campus Life Event 5" />
+          <div class="gallery-overlay"><span class="material-icons">zoom_in</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="news">
+    <div class="section">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:2.5rem">
+        <div>
+          <div class="section-label">Latest Updates</div>
+          <h2 class="section-title" style="margin-bottom:0">News &amp; Events</h2>
+        </div>
+        <a href="#" style="display:inline-flex;align-items:center;gap:5px;font-size:13.5px;font-weight:600;color:var(--green-700)">
+          View all <span class="material-icons" style="font-size:17px">arrow_forward</span>
+        </a>
+      </div>
+      <div class="news-grid">
+        <div class="news-featured">
+          <div class="news-featured-img">
+            <img src="images/image1.jpg" alt="Featured Announcement" />
+          </div>
+          <div class="news-featured-body">
+            <span class="news-tag">Academics</span>
+            <h3>FAQs: Addressing Enrollment Concerns for Upcoming First Semester of S.Y. 2026&ndash;2027</h3>
+            <p style="font-size:14px;color:var(--text-secondary);margin:0.5rem 0 0.75rem;line-height:1.65">The Office of Admissions has released official guidelines to address common inquiries regarding enrollment procedures, requirements, and schedules for the upcoming academic year.</p>
+            <div class="news-date">May 28, 2026</div>
+          </div>
+        </div>
+        <div class="news-list">
+          <div class="news-item">
+            <div class="news-item-icon"><span class="material-icons">sports_badminton</span></div>
+            <div>
+              <h4>CGCI's Chan Clinches Bronze at CLARAA Girls Badminton Singles</h4>
+              <div class="news-date">March 27, 2026</div>
+            </div>
+          </div>
+          <div class="news-item">
+            <div class="news-item-icon"><span class="material-icons">emoji_events</span></div>
+            <div>
+              <h4>CGCI Eagles Secure Second Place and 46 Medals at SJCDAM 2025</h4>
+              <div class="news-date">December 13, 2025</div>
+            </div>
+          </div>
+          <div class="news-item">
+            <div class="news-item-icon"><span class="material-icons">sports_basketball</span></div>
+            <div>
+              <h4>CGCI Eagles Dominate Opener Against BBHS Barons at Division Athletic Meet</h4>
+              <div class="news-date">November 26, 2025</div>
+            </div>
+          </div>
+          <div class="news-item">
+            <div class="news-item-icon"><span class="material-icons">manage_accounts</span></div>
+            <div>
+              <h4>Appointment of Officer-in-Charge (OIC) President Announced</h4>
+              <div class="news-date">June 4, 2026</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-full" id="contact">
+    <div class="section">
+      <div class="section-label">Get in Touch</div>
+      <h2 class="section-title">Contact Us</h2>
+      <p class="section-desc">We welcome inquiries from prospective students, parents, and partners. Reach out and our team will be happy to assist you.</p>
+      <div class="contact-grid">
+        <div>
+          <div class="contact-info-cards">
+            <div class="contact-card">
+              <div class="contact-card-icon"><span class="material-icons">call</span></div>
+              <div>
+                <div class="contact-card-label">Telephone</div>
+                <div class="contact-card-value"><a href="tel:0444864173">044 486-4173</a></div>
+              </div>
+            </div>
+            <div class="contact-card">
+              <div class="contact-card-icon"><span class="material-icons">mail</span></div>
+              <div>
+                <div class="contact-card-label">Email Address</div>
+                <div class="contact-card-value"><a href="mailto:coregateway@cgci.edu.ph">coregateway@cgci.edu.ph</a></div>
+              </div>
+            </div>
+            <div class="contact-card">
+              <div class="contact-card-icon"><span class="material-icons">place</span></div>
+              <div>
+                <div class="contact-card-label">Address</div>
+                <div class="contact-card-value" style="font-size:14px">Maharlika Highway cor. Cardenas St., Rafael Rueda, San Jose City, Nueva Ecija</div>
+              </div>
+            </div>
+            <div class="contact-card">
+              <div class="contact-card-icon"><span class="material-icons">facebook</span></div>
+              <div>
+                <div class="contact-card-label">Facebook Page</div>
+                <div class="contact-card-value"><a href="https://www.facebook.com/cgcinc1948" target="_blank">facebook.com/cgcinc1948</a></div>
+              </div>
+            </div>
+          </div>
+          <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3904.241061795812!2d120.98669071069428!3d15.790565546774504!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3390da1e14590e7f%3A0xb182bdca28e134e5!2sCore%20Gateway%20College%2C%20Inc.%2C!5e1!3m2!1sen!2sph!4v1782196432764!5m2!1sen!2sph" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+        <div>
+          <div style="background:var(--card-bg);border:1px solid var(--card-border);border-radius:6px;padding:2rem">
+            <h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;margin-bottom:0.25rem;color:var(--text-primary)">Send a Message</h3>
+            <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:1.5rem">We aim to respond within 1&ndash;2 business days.</p>
+            <div class="contact-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label>First Name</label>
+                  <input type="text" placeholder="Juan" />
+                </div>
+                <div class="form-group">
+                  <label>Last Name</label>
+                  <input type="text" placeholder="Dela Cruz" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" placeholder="you@example.com" />
+              </div>
+              <div class="form-group">
+                <label>Subject</label>
+                <select>
+                  <option value="">Select a topic</option>
+                  <option>Enrollment Inquiry</option>
+                  <option>Scholarship Inquiry</option>
+                  <option>Academic Programs</option>
+                  <option>Alumni Affairs</option>
+                  <option>Other Concerns</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Message</label>
+                <textarea placeholder="Write your message here..."></textarea>
+              </div>
+              <button class="form-submit">
+                <span class="material-icons" style="font-size:18px">send</span>
+                Send Message
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <div class="footer-logo-badge">
+              
+          <img src="images/logo.png" alt="CGCI Logo" />
+            </div>
+            <div>
+              <div class="footer-brand-name">Core Gateway College, Inc.</div>
+              <div class="footer-brand-sub">Formerly the Colleges of the Republic</div>
+            </div>
+          </div>
+          <p class="footer-desc">Committed to academic excellence, integrity, and the holistic development of every student since 1948. Proudly serving San Jose City, Nueva Ecija and beyond.</p>
+          <div class="footer-socials">
+            <a href="https://www.facebook.com/cgcinc1948" target="_blank" class="footer-social">
+              <span class="material-icons">facebook</span>
+            </a>
+            <a href="mailto:coregateway@cgci.edu.ph" class="footer-social">
+              <span class="material-icons">mail</span>
+            </a>
+            <a href="tel:0444864173" class="footer-social">
+              <span class="material-icons">call</span>
+            </a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Academics</h4>
+          <div class="footer-links">
+            <a href="#"><span class="material-icons">chevron_right</span>Basic Education</a>
+            <a href="#"><span class="material-icons">chevron_right</span>College Programs</a>
+            <a href="#"><span class="material-icons">chevron_right</span>Graduate Studies</a>
+            <a href="#"><span class="material-icons">chevron_right</span>Online Library</a>
+            <a href="#"><span class="material-icons">chevron_right</span>CGCI IJAMET</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <div class="footer-links">
+            <a href="#"><span class="material-icons">chevron_right</span>Admissions</a>
+            <a href="#"><span class="material-icons">chevron_right</span>Enrollment</a>
+            <a href="#"><span class="material-icons">chevron_right</span>Scholarship</a>
+            <a href="#"><span class="material-icons">chevron_right</span>Student Affairs</a>
+            <a href="#"><span class="material-icons">chevron_right</span>Alumni Association</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <div class="footer-links">
+            <a href="tel:0444864173"><span class="material-icons">call</span>044 486-4173</a>
+            <a href="mailto:coregateway@cgci.edu.ph"><span class="material-icons">mail</span>coregateway@cgci.edu.ph</a>
+            <a href="#"><span class="material-icons">place</span>Maharlika Hwy, San Jose City, NE</a>
+            <a href="https://www.facebook.com/cgcinc1948" target="_blank"><span class="material-icons">facebook</span>cgcinc1948</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Core Gateway College, Inc. All rights reserved.</span>
+        <div style="display:flex;gap:1.25rem">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <span class="material-icons">keyboard_arrow_up</span>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
